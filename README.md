@@ -32,22 +32,33 @@ Main training file: `ppo_continuous_action_lexico_rewards_proj_grad.py`
 2D Map Navigation training:
 
 - Nav2D-1G (single goal):
-`python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode single`
+
+```python
+python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode single
+```
+
 - Nav2D-2G (two goals):
-`python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode double`
+
+```python
+python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode double
+```
+
 - Nav2D-2G-rev (two goals reversed):
-`python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode double_reverse`
+  
+```python
+python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode double_reverse`
+```
+
 - Nav2D-Multi (randomly generated multiple goals; used for Dykstra runtime comparison)
-`python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode multi --num-goals [NUM_GOALS] --optimize-method [dykstra | CLARAEL | SCS | OSQP]`
+  
+```python
+python ppo_continuous_action_lexico_rewards_proj_grad.py --env-mode multi --num-goals [NUM_GOALS] --optimize-method [dykstra | CLARAEL | SCS | OSQP]
+```
 
 Common optional arguments:
-
 `--seed`: random seed
-
 `--total-timesteps`: total training steps
-
 `--device`: cpu or cuda
-
 `--optimize-method`: solver for projection (see above)
 
 ## Logging 
