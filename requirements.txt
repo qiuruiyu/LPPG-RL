@@ -1,10 +1,15 @@
+# Pins matching the original experiment environment (conda `ppo`, Python 3.10-compatible).
+# Prefer `uv sync` (see README); this file is kept for plain-pip users.
 cvxpy==1.5.2
-gym==0.26.2
 gymnasium==0.28.1
-hydra-core==1.3.2
 numpy==1.23.5
 pygame==2.1.0
-rich==14.2.0
-scipy==1.16.3
+rich==13.7.0
+scipy==1.10.1
 torch==2.1.2
 wandb==0.16.0
+tensorboard==2.13.0
+clarabel==0.9.0
+osqp==1.0.4
+scs==3.2.7.post2
+ecos==2.0.14
