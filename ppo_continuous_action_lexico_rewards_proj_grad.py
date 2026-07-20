@@ -1,30 +1,31 @@
 import argparse
-import copy
 import os
 import random
-import sys
-
-sys.path.append('./')
-
 import time
-from distutils.util import strtobool
-from lexico_rl.utils import RecordEpisodeVectorizedStatistics, SyncVectorRewardsEnv, sop_dykstra
 
 import gymnasium as gym
 import numpy as np
 from rich import print
-from scipy.optimize import linprog
 import cvxpy as cp
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.distributions.normal import Normal
 from torch.utils.tensorboard import SummaryWriter
+
+from lppg_rl.utils import RecordEpisodeVectorizedStatistics, SyncVectorRewardsEnv, sop_dykstra
 from nav2d.envs import envs_gymnasium
-from rl_plotter.logger import Logger
 
 
-solve_times = []
+def strtobool(val):
+    """Convert a string representation of truth to True or False (distutils replacement)."""
+    val = str(val).lower()
+    if val in ("y", "yes", "t", "true", "on", "1"):
+        return True
+    if val in ("n", "no", "f", "false", "off", "0"):
+        return False
+    raise ValueError(f"invalid truth value {val!r}")
+
 
 def parse_args():
     # fmt: off
@@ -221,6 +222,8 @@ if __name__ == "__main__":
         os.makedirs(model_path, exist_ok=True)
 
     if args.plot_logger:
+        from rl_plotter.logger import Logger
+
         logger = Logger(
             log_dir="./runs_lexi/",
             exp_name=args.exp_name,

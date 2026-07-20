@@ -77,7 +77,7 @@ class SyncVectorRewardsEnv(SyncVectorEnv):
         self._rewards = np.zeros((self.num_envs, self.num_rewards), dtype=np.float64)
 
 
-def proj_halfsapce(d, g):
+def proj_halfspace(d, g):
     val = g @ d 
     if val < 0:
         return d - val / (g @ g) * g
@@ -99,14 +99,14 @@ def sop_dykstra(idx, G, device, check_conflict=True):
     y = [torch.zeros_like(d).to(device) for _ in range(m)]
 
     if len(G) == 1: 
-        return proj_halfsapce(d, G[0])
+        return proj_halfspace(d, G[0])
     
     for it in range(dykstra_params['max_iter']):
         cI = 0
         d_prev = d.clone() 
         for i, g in enumerate(G):
             d_plus_y = d + y[i]
-            d_new = proj_halfsapce(d_plus_y, g)
+            d_new = proj_halfspace(d_plus_y, g)
             y_prev = y[i].clone()
             y[i] = d_plus_y - d_new 
             d = d_new 
